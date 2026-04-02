@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | StudySphere</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body class="dashboard-layout">
+  <aside class="sidebar glass-panel">
+    <div class="logo text-gradient">StudySphere</div>
+    <nav class="nav-menu">
+      <a href="#" class="nav-item active"><ion-icon name="grid-outline"></ion-icon> Overview</a>
+      <a href="#roadmapsSection" class="nav-item"><ion-icon name="git-branch-outline"></ion-icon> Roadmaps</a>
+      <a href="#" class="nav-item"><ion-icon name="document-text-outline"></ion-icon> Notes</a>
+    </nav>
+    <div class="sidebar-bottom nav-menu">
+      <a href="#" id="logoutBtn" class="nav-item"><ion-icon name="log-out-outline"></ion-icon> Logout</a>
+    </div>
+  </aside>
+  
+  <main class="dashboard-content">
+    <header class="topbar glass-panel">
+       <h2 id="welcomeMessage">Welcome back</h2>
+       <div class="user-stats">Streak: <span id="streakCount">0</span> 🔥 | Badge: <span id="userBadge" class="text-gradient">Novice</span></div>
+    </header>
+    
+    <div class="dashboard-grid">
+       <!-- Planner -->
+       <section class="card glass-panel planner">
+         <h3>Daily Planner</h3>
+         <div class="add-task">
+            <input type="text" id="newTaskInput" placeholder="Add new task...">
+            <button id="addTaskBtn" class="btn btn-primary">+</button>
+         </div>
+         <ul id="taskList" class="task-list"></ul>
+       </section>
+
+       <!-- Pomodoro Timer -->
+       <section class="card glass-panel pomodoro">
+         <h3>Focus Timer</h3>
+         <div class="timer-display" id="timerDisplay">25:00</div>
+         <div class="timer-controls">
+            <button id="startTimerBtn" class="btn btn-primary">Start</button>
+            <button id="resetTimerBtn" class="btn btn-outline">Reset</button>
+         </div>
+       </section>
+
+       <!-- Aggregate Progress -->
+       <section class="card glass-panel overall-progress">
+          <h3>Learning Progress</h3>
+          <p>Complete roadmaps to earn points and level up.</p>
+          <div class="points-display">Total Points: <span id="totalPoints">0</span></div>
+       </section>
+    </div>
+
+    <!-- Roadmaps Container -->
+    <section id="roadmapsSection" class="roadmaps-section">
+      <header class="section-header">
+        <h2>Course Roadmaps</h2>
+      </header>
+      <div id="roadmapCardsContainer" class="roadmap-cards-grid"></div>
+    </section>
+  </main>
+  
+  <!-- Notes Modal -->
+  <div id="notesModal" class="modal-overlay">
+    <div class="modal-content glass-panel">
+      <div class="modal-header">
+        <h3 id="notesModalTitle">Course Notes</h3>
+        <button id="closeNotesBtn" class="task-btn"><ion-icon name="close-outline"></ion-icon></button>
+      </div>
+      <textarea id="notesTextArea" placeholder="Write your notes here..."></textarea>
+      <button id="saveNotesBtn" class="btn btn-primary full-width" style="margin-top: 16px;">Save Notes</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
